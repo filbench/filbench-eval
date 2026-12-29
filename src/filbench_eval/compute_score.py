@@ -95,6 +95,8 @@ def compute_filbench_score(scores: dict[str, Any]) -> tuple[float, dict[str, Any
         task = task.value
         if scores.get(task.benchmark):
             score = scores.get(task.benchmark).get(task.metric)
+            if score is None and task.metric == "acc_":
+                score = scores.get(task.benchmark).get("acc")
             if "acc_" in task.metric:
                 score = score * 100.0
             if "rougeL" in task.metric:
